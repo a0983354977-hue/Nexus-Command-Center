@@ -1,0 +1,25 @@
+# Rust Language Definition
+name: "rust"
+display_name: "Rust"
+extensions:
+  - ".rs"
+marker_files:
+  - "Cargo.toml"
+  - "Cargo.lock"
+priority: 5
+install_check: "rustc --version"
+lint_command: "cargo clippy"
+format_command: "cargo fmt"
+test_command: "cargo test"
+build_command: "cargo build"
+dependency_files:
+  - file: "Cargo.toml"
+    version_keys: ["package.version"]
+    priority: 1
+environment_vars:
+  - "CARGO_HOME"
+  - "RUSTUP_HOME"
+metadata:
+  category: "compiled"
+  paradigm: "multi"
+  typing: "static"

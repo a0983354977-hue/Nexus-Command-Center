@@ -1,0 +1,9 @@
+name: "go"
+display_name: "Go"
+extensions:
+  - ".go"
+marker_files:
+  - "go.mod"
+priority: 4
+install_check: "go version"
+lint_command: "go test ./..."

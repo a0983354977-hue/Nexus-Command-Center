@@ -1,0 +1,36 @@
+# Python Language Definition
+name: "python"
+display_name: "Python"
+extensions:
+  - ".py"
+  - ".pyi"
+marker_files:
+  - "pyproject.toml"
+  - "requirements.txt"
+  - "setup.py"
+  - "Pipfile"
+  - "setup.cfg"
+  - "poetry.lock"
+priority: 3
+install_check: "python --version"
+lint_command: "pylint"
+format_command: "black"
+test_command: "pytest"
+build_command: "python -m build"
+dependency_files:
+  - file: "pyproject.toml"
+    version_keys: ["version", "project.version"]
+    priority: 1
+  - file: "setup.py"
+    version_keys: ["version"]
+    priority: 2
+  - file: "requirements.txt"
+    version_keys: []
+    priority: 3
+environment_vars:
+  - "PYTHONPATH"
+  - "VIRTUAL_ENV"
+metadata:
+  category: "interpreted"
+  paradigm: "multi"
+  typing: "dynamic"

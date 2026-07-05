@@ -1,0 +1,10 @@
+name: "zig"
+display_name: "Zig"
+extensions:
+  - ".zig"
+marker_files:
+  - "build.zig"
+  - "build.zig.zon"
+priority: 6
+install_check: "zig version"
+lint_command: "zig fmt --check"

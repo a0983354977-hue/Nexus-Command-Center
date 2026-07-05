@@ -1,0 +1,116 @@
+{
+  "active_environment": {
+    "python": {
+      "command": "python --version",
+      "installed": true,
+      "output": "Python 3.12.9"
+    },
+    "zig": {
+      "command": "zig version",
+      "installed": true,
+      "output": "0.16.0"
+    }
+  },
+  "fingerprint": "e81df05c03f303c3e1546416f5e09c852b81d454c14aa08ddcdacb9700b10399",
+  "incremental": false,
+  "issues": [],
+  "modules": {
+    "python": [
+      {
+        "detected_at": "2026-07-05T22:12:14.769759",
+        "display_name": "Python",
+        "env_check_cmd": "python --version",
+        "extensions": [
+          ".py"
+        ],
+        "file": ".meta",
+        "full_path": "C:\\Users\\Wei\\Desktop\\Nexus\\.meta",
+        "language": "python",
+        "marker_files": [
+          "requirements.txt",
+          "pyproject.toml",
+          "setup.py"
+        ],
+        "priority": 3,
+        "version": "unknown"
+      },
+      {
+        "detected_at": "2026-07-05T22:12:14.771770",
+        "display_name": "Python",
+        "env_check_cmd": "python --version",
+        "extensions": [
+          ".py"
+        ],
+        "file": "python",
+        "full_path": "C:\\Users\\Wei\\Desktop\\Nexus\\bindings\\python",
+        "language": "python",
+        "marker_files": [
+          "requirements.txt",
+          "pyproject.toml",
+          "setup.py"
+        ],
+        "priority": 3,
+        "version": "unknown"
+      },
+      {
+        "detected_at": "2026-07-05T22:12:14.774864",
+        "display_name": "Python",
+        "env_check_cmd": "python --version",
+        "extensions": [
+          ".py"
+        ],
+        "file": "tests",
+        "full_path": "C:\\Users\\Wei\\Desktop\\Nexus\\tests",
+        "language": "python",
+        "marker_files": [
+          "requirements.txt",
+          "pyproject.toml",
+          "setup.py"
+        ],
+        "priority": 3,
+        "version": "unknown"
+      }
+    ],
+    "zig": [
+      {
+        "detected_at": "2026-07-05T22:12:14.771770",
+        "display_name": "Zig",
+        "env_check_cmd": "zig version",
+        "extensions": [
+          ".zig"
+        ],
+        "file": "zig",
+        "full_path": "C:\\Users\\Wei\\Desktop\\Nexus\\bindings\\zig",
+        "language": "zig",
+        "marker_files": [
+          "build.zig",
+          "build.zig.zon"
+        ],
+        "priority": 6,
+        "version": "unknown"
+      },
+      {
+        "detected_at": "2026-07-05T22:12:14.774864",
+        "display_name": "Zig",
+        "env_check_cmd": "zig version",
+        "extensions": [
+          ".zig"
+        ],
+        "file": "generated",
+        "full_path": "C:\\Users\\Wei\\Desktop\\Nexus\\src\\generated",
+        "language": "zig",
+        "marker_files": [
+          "build.zig",
+          "build.zig.zon"
+        ],
+        "priority": 6,
+        "version": "unknown"
+      }
+    ]
+  },
+  "scanned_at": "2026-07-05T22:12:15.054986",
+  "schema_sync": {
+    "fingerprint": "example.fbs:1782888540663255900",
+    "updated_at": "2026-07-05T22:15:47.282266"
+  }
+}

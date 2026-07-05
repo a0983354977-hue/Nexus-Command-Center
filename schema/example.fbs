@@ -1,0 +1,7 @@
+namespace Nexus;
+
+table Example {
+  id:int;
+}
+
+root_type Example;

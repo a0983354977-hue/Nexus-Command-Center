@@ -1,0 +1,188 @@
+# Nexus System Default Configuration
+# This file serves as the fallback configuration when no nexus.yaml is present in the working directory
+
+system:
+  name: "Nexus Command Center"
+  version: "1.0.0"
+  mode: "advisory"  # Options: advisory, guardian
+
+scanner:
+  enabled: true
+  recursive: true
+  max_depth: 10
+  exclude_dirs:
+    - ".git"
+    - "node_modules"
+    - "__pycache__"
+    - "venv"
+    - ".venv"
+    - "target"
+    - "build"
+    - "dist"
+
+governance:
+  enabled: true
+  high_risk_operations:
+    - "file_delete"
+    - "directory_overwrite"
+    - "unsigned_binary_execute"
+    - "system_config_modify"
+  auto_fix:
+    enabled: true
+    operations:
+      - "version_update"
+      - "type_conflict_resolve"
+
+logging:
+  level: "INFO"
+  scanner_error_log: "logs/scanner_error.log"
+  governance_log: "logs/governance.log"
+  system_log: "logs/system.log"
+  system_event_log: "logs/system_event.log"
+  auto_heal_log: "logs/auto_heal.log"
+
+# Environment Auto-Heal Configuration
+auto_heal:
+  enabled: true
+  automatic_execution: false  # Set to true to auto-execute without confirmation
+  
+  # Language-specific healing rules
+  healing_rules:
+    python:
+      missing_dependencies:
+        install_script: "pip install -r requirements.txt"
+        fallback_script: "pip install -e ."
+      environment_mismatch:
+        install_script: "python -m venv venv && venv\\Scripts\\activate && pip install -r requirements.txt"
+        nix_develop: "nix develop"
+    
+    javascript:
+      missing_dependencies:
+        install_script: "npm install"
+        fallback_script: "yarn install"
+      environment_mismatch:
+        install_script: "npm ci"
+        nix_develop: "nix develop"
+    
+    typescript:
+      missing_dependencies:
+        install_script: "npm install"
+        fallback_script: "yarn install"
+      type_mismatch:
+        install_script: "npm run type-check"
+    
+    go:
+      missing_dependencies:
+        install_script: "go mod download"
+        fallback_script: "go mod tidy"
+      environment_mismatch:
+        install_script: "go mod verify"
+    
+    rust:
+      missing_dependencies:
+        install_script: "cargo build"
+        fallback_script: "cargo fetch"
+      environment_mismatch:
+        install_script: "cargo check"
+    
+    zig:
+      missing_dependencies:
+        install_script: "zig build"
+      environment_mismatch:
+        install_script: "zig build test"
+    
+    java:
+      missing_dependencies:
+        install_script: "mvn install"
+        fallback_script: "gradle build"
+      environment_mismatch:
+        install_script: "mvn validate"
+    
+    ruby:
+      missing_dependencies:
+        install_script: "bundle install"
+      environment_mismatch:
+        install_script: "bundle check"
+    
+    php:
+      missing_dependencies:
+        install_script: "composer install"
+      environment_mismatch:
+        install_script: "composer validate"
+    
+    csharp:
+      missing_dependencies:
+        install_script: "dotnet restore"
+      environment_mismatch:
+        install_script: "dotnet build"
+  
+  # Global healing strategies
+  strategies:
+    dependency_missing:
+      action: "install"
+      priority: "high"
+      requires_confirmation: true
+    
+    version_mismatch:
+      action: "update"
+      priority: "medium"
+      requires_confirmation: true
+    
+    environment_invalid:
+      action: "rebuild"
+      priority: "high"
+      requires_confirmation: true
+    
+    configuration_error:
+      action: "fix"
+      priority: "low"
+      requires_confirmation: false
+  
+  # Nix integration for reproducible environments
+  nix_integration:
+    enabled: false
+    default_shell: "nix develop"
+    flake_path: "flake.nix"
+    auto_generate: false
+
+modules:
+  # Language detection patterns
+  javascript:
+    files: ["package.json"]
+    priority: 1
+  
+  typescript:
+    files: ["package.json", "tsconfig.json"]
+    priority: 2
+  
+  python:
+    files: ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"]
+    priority: 3
+  
+  go:
+    files: ["go.mod"]
+    priority: 4
+  
+  rust:
+    files: ["Cargo.toml"]
+    priority: 5
+  
+  zig:
+    files: ["build.zig"]
+    priority: 6
+  
+  java:
+    files: ["pom.xml", "build.gradle"]
+    priority: 7
+  
+  ruby:
+    files: ["Gemfile"]
+    priority: 8
+  
+  php:
+    files: ["composer.json"]
+    priority: 9
+  
+  csharp:
+    files: ["*.csproj"]
+    priority: 10

@@ -1,0 +1,10 @@
+# Language Definition Template
+name: "language_name"
+display_name: "Language Name"
+extensions:
+  - ".ext"
+marker_files:
+  - "marker.file"
+priority: 10
+install_check: "language --version"
+lint_command: "language check"

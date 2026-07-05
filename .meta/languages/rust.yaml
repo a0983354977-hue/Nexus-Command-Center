@@ -1,0 +1,9 @@
+name: "rust"
+display_name: "Rust"
+extensions:
+  - ".rs"
+marker_files:
+  - "Cargo.toml"
+priority: 5
+install_check: "cargo --version"
+lint_command: "cargo check"

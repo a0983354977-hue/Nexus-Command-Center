@@ -1,0 +1,26 @@
+# Go Language Definition
+name: "go"
+display_name: "Go"
+extensions:
+  - ".go"
+marker_files:
+  - "go.mod"
+  - "go.sum"
+priority: 4
+install_check: "go version"
+lint_command: "gofmt -l"
+format_command: "gofmt -w"
+test_command: "go test"
+build_command: "go build"
+dependency_files:
+  - file: "go.mod"
+    version_keys: ["go"]
+    priority: 1
+environment_vars:
+  - "GOPATH"
+  - "GOROOT"
+  - "GOBIN"
+metadata:
+  category: "compiled"
+  paradigm: "multi"
+  typing: "static"
